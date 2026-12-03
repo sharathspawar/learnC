@@ -5,6 +5,7 @@ int main() {
     int a = 10, b = 5, result;
     float x = 7.5, y = 2.5, f_result;
     char ch = 'A';
+    printf("Character: %c (code %d)\n", ch, ch); // char is promoted to int in printf
 
     // Arithmetic Operators (+, -, *, /, %)
     printf("Arithmetic Operators:\n");
