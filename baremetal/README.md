@@ -12,6 +12,8 @@ Two target roles, one path:
 - **Embedded Software Engineer** — register-level drivers, interrupts, DMA, RTOS, debugging, tested firmware (Phases 1–3).
 - **AIoT / Edge AI Engineer** — sensor → DSP → on-device inference → BLE, on a microcontroller ([Edge AI track](#edge-ai-track-beyond-the-course) + capstone).
 
+**Start with Phase 0 — [C from zero](../basics/README.md)** (laptop only, lessons 0.1–0.13). This roadmap begins after lesson 0.13.
+
 Every phase ends in something public in this repo that proves the skill in C. This repo is public: keep it building cleanly — it is part of the portfolio.
 
 ---
@@ -167,7 +169,15 @@ Resources: [tflite-micro](https://github.com/tensorflow/tflite-micro) (TensorFlo
 - [ ] **18** Using AI well — this repo's `CLAUDE.md` tutor rules are your implementation of it.
 - [ ] **19** Capstone — cold-clone build, host tests in CI, design doc, graceful failure, demo video, post-mortem.
 
-**Suggested capstone (covers both target roles):** a BLE motion classifier on the nRF52840 — register-level IMU driver, interrupt + DMA capture, ring buffer, CMSIS-DSP features, int8 model with tflite-micro, custom GATT service, low-power sleep between windows, host tests in CI, and a design doc with measured latency, RAM/flash and battery life. Pick a public problem (gesture, activity, or machine-vibration anomaly detection), not one tied to an employer's product.
+**Capstone — separate showcase repo (`c-vs-rust-embedded-benchmark`):** a zero-heap edge IMU anomaly-detection node, built **twice** — bare-metal C first, then a `no_std` Rust port (embassy-stm32) — plus a host CLI.
+
+- **Pipeline:** IMU data-ready interrupt (500 Hz–1 kHz) → I2C DMA reads → static lock-free SPSC ring buffer → fixed-point sliding-window features (magnitude, jerk, RMS) → state-machine alert → framed telemetry (sequence number, timestamp, CRC-16, COBS framing) over UART/USB.
+- **Optional AI layer:** an int8 model (tflite-micro) replacing the threshold state machine; BLE notify on an nRF52840 (Edge AI track E5).
+- **Repo layout:** `firmware-c/` (Makefile with strict flags, Unity host tests), `firmware-rust/`, `host-cli/`, `docs/` (architecture, logic-analyzer captures), `AGENTS.md` tutor rules imported by `CLAUDE.md` / `GEMINI.md`.
+- **Publish a C-vs-Rust table:** flash (`.text` + `.rodata`), static RAM, heap (should be 0), ISR-to-buffer latency (GPIO toggle + logic analyzer), dropped frames in a 10-minute 1 kHz stress test.
+- **Rules:** numbers go in the README and the resume **only after they are measured**, with the method stated. Pick a public problem (motion, gesture or machine-vibration anomaly), not one tied to an employer's product.
+- **Hardware:** an STM32F4 board (Nucleo-F446RE recommended: genuine on-board debugger + USB serial, and it has CAN; a Black Pill STM32F411 + ST-Link clone is cheaper but has **no CAN controller**), an MPU6050-class IMU, and a logic analyzer (required, not optional).
+- **Variant for automotive/industrial roles:** a CAN-to-USB gateway with fault injection — needs a chip with CAN (STM32F446, not F411) and two transceivers.
 
 ## After this
 Port selected drivers (UART, I2C sensor, ring buffer) to Rust — `esp-rs/no_std-training` or `embassy-rs/embassy` — and compare.
