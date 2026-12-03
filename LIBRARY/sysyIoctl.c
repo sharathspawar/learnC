@@ -7,6 +7,13 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <string.h>
+#include <stdint.h>
+#include <inttypes.h>
+#include <linux/fs.h>   // BLKGETSIZE64
+#include <sys/socket.h> // socket, AF_INET
+#include <net/if.h>     // struct ifreq, IFNAMSIZ
+#include <netinet/in.h> // struct sockaddr_in
+#include <arpa/inet.h>  // inet_ntoa
 
 void print_terminal_size() {
     struct winsize ws;
@@ -40,7 +47,7 @@ void set_non_blocking(int fd) {
 
 void get_disk_size(const char *device) {
     int fd;
-    unsigned long size;
+    uint64_t size;
 
     // Open the block device file
     fd = open(device, O_RDONLY);
@@ -49,13 +56,14 @@ void get_disk_size(const char *device) {
         exit(1);
     }
 
-    // Get the size of the device (in bytes)
-    if (ioctl(fd, BLKGETSIZE, &size) == -1) {
-        perror("ioctl(BLKGETSIZE) failed");
+    // Get the size of the device in bytes. (BLKGETSIZE returns 512-byte *sectors* in an
+    // unsigned long; BLKGETSIZE64 returns *bytes* in a uint64_t.)
+    if (ioctl(fd, BLKGETSIZE64, &size) == -1) {
+        perror("ioctl(BLKGETSIZE64) failed");
         exit(1);
     }
 
-    printf("Disk size: %lu bytes\n", size);
+    printf("Disk size: %" PRIu64 " bytes\n", size);
 
     // Close the device file
     close(fd);
@@ -63,6 +71,7 @@ void get_disk_size(const char *device) {
 
 void get_network_interface_address(const char *iface) {
     struct ifreq ifr;
+    memset(&ifr, 0, sizeof ifr);
     int sockfd;
 
     // Create a socket for network operations
@@ -73,7 +82,9 @@ void get_network_interface_address(const char *iface) {
     }
 
     // Copy the interface name into the ifreq structure
-    strncpy(ifr.ifr_name, iface, IFNAMSIZ);
+    // Copy at most IFNAMSIZ-1 chars: strncpy does not add '\0' when the source is too long;
+    // the memset above guarantees the last byte stays '\0'.
+    strncpy(ifr.ifr_name, iface, IFNAMSIZ - 1);
 
     // Get the IP address of the interface
     if (ioctl(sockfd, SIOCGIFADDR, &ifr) == -1) {

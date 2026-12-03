@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <time.h>
+#include <unistd.h> // sleep
 
 int main() {
     // Get the current time

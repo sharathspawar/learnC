@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdint.h>
+#include <inttypes.h> // PRId64, PRIu64, ...: correct printf formats for fixed-width types
 
 int main() {
     // Fixed-width integer types
@@ -19,15 +20,15 @@ int main() {
     printf("uint16_t max: %u\n", d);
     printf("int32_t max: %d\n", e);
     printf("uint32_t max: %u\n", f);
-    printf("int64_t max: %lld\n", g);
-    printf("uint64_t max: %llu\n", h);
+    printf("int64_t max: %" PRId64 "\n", g); // int64_t is long on x86-64 Linux, long long on 32-bit ARM
+    printf("uint64_t max: %" PRIu64 "\n", h);
 
     // Fast integer types
     int_fast8_t fast8 = 127;
     uint_fast16_t fast16 = 65535;
 
     printf("int_fast8_t: %d\n", fast8);
-    printf("uint_fast16_t: %u\n", fast16);
+    printf("uint_fast16_t: %" PRIuFAST16 "\n", fast16); // 'fast' 16-bit is 64-bit here
 
     // Least integer types
     int_least8_t least8 = -128;
@@ -47,7 +48,7 @@ int main() {
     printf("INT8_MIN: %d\n", INT8_MIN);
     printf("INT16_MIN: %d\n", INT16_MIN);
     printf("INT32_MIN: %d\n", INT32_MIN);
-    printf("INT64_MIN: %lld\n", INT64_MIN);
+    printf("INT64_MIN: %" PRId64 "\n", INT64_MIN);
 
     printf("INT8_MAX: %d\n", INT8_MAX);
     printf("UINT8_MAX: %u\n", UINT8_MAX);
@@ -55,15 +56,15 @@ int main() {
     printf("UINT16_MAX: %u\n", UINT16_MAX);
     printf("INT32_MAX: %d\n", INT32_MAX);
     printf("UINT32_MAX: %u\n", UINT32_MAX);
-    printf("INT64_MAX: %lld\n", INT64_MAX);
-    printf("UINT64_MAX: %llu\n", UINT64_MAX);
+    printf("INT64_MAX: %" PRId64 "\n", INT64_MAX);
+    printf("UINT64_MAX: %" PRIu64 "\n", UINT64_MAX);
 
     // Wide integers
     uintmax_t max = UINTMAX_MAX;
     intmax_t min = INTMAX_MIN;
 
-    printf("intmax_t min: %lld\n", min);
-    printf("uintmax_t max: %llu\n", max);
+    printf("intmax_t min: %" PRIdMAX "\n", min);
+    printf("uintmax_t max: %" PRIuMAX "\n", max);
 
     return 0;
 }

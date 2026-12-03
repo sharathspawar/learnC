@@ -3,7 +3,7 @@
 int main() {
     // Variables for demonstration
     int a = 10, b = 5, c = 0;
-    float x = 10.5, y = 3.5, z = 0.0;
+    float x = 10.5f, y = 3.5f;  // 'f' suffix: float literals, no silent double->float conversion
     char ch = 'A';
 
     // 1. Arithmetic Operators (+, -, *, /, %)
@@ -86,11 +86,15 @@ int main() {
     int not_bitwise = ~a;
     printf("Bitwise NOT: ~%d = %d\n", a, not_bitwise);
 
-    // Left shift (shift bits to the left, equivalent to multiplying by 2)
+    // Left shift (shift bits to the left). Equals multiplying by 2 only for non-negative values
+    // that don't overflow; left-shifting a negative signed value is undefined behavior.
+    // For register/bit work, use unsigned types (e.g. 1U << n).
     int left_shift = a << 1;
     printf("Left shift: %d << 1 = %d\n", a, left_shift);
 
-    // Right shift (shift bits to the right, equivalent to dividing by 2)
+    // Right shift (shift bits to the right). Equals dividing by 2 only for non-negative values;
+    // for negative signed values the result is implementation-defined (-11 >> 1 is -6 on gcc,
+    // while -11 / 2 is -5 because division truncates toward zero).
     int right_shift = a >> 1;
     printf("Right shift: %d >> 1 = %d\n", a, right_shift);
 

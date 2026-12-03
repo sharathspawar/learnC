@@ -12,8 +12,8 @@ int main() {
     p = &a; // Assign address of 'a' to pointer 'p'
 
     printf("Value of a = %d\n", a);
-    printf("Address of a = %p\n", &a);
-    printf("Pointer p stores address = %p\n", p);
+    printf("Address of a = %p\n", (void *)&a);  // %p requires void *
+    printf("Pointer p stores address = %p\n", (void *)p);
     printf("Value pointed to by p = %d\n\n", *p); // Dereferencing
 
     // 2. Modifying value using pointer
