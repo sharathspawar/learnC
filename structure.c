@@ -56,6 +56,11 @@ void initializeEmployee(struct Employee *e, int id, const char* name, int day, i
 
 // Function to initialize an array of Employee structures
 void initializeEmployees(struct Employee employees[], int size) {
+    // The function writes three entries: refuse arrays that are too small (avoids a buffer overrun)
+    if (size < 3) {
+        fprintf(stderr, "initializeEmployees: need room for 3, got %d\n", size);
+        return;
+    }
     // Example initialization for the first employee
     initializeEmployee(&employees[0], 101, "John Doe", 15, 5, 2015, "123 Main St", "New York", "NY", 10001, 50000.00);
     // Example initialization for the second employee
