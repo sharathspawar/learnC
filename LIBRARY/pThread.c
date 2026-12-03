@@ -12,6 +12,7 @@ long counter = 0;
 pthread_mutex_t mutex;
 
 void *increment_counter(void *arg) {
+    (void)arg; // unused: pthread_create requires this signature
     for (int i = 0; i < INCREMENTS; i++) {
         // Lock the mutex before modifying the shared counter
         pthread_mutex_lock(&mutex);
