@@ -1,0 +1,14 @@
+# Build output
+build/
+*.o
+*.out
+*.elf
+*.bin
+*.hex
+*.map
+
+# Compiled demo binaries from the VS Code task (same name as the .c file, no extension)
+LIBRARY/stdio
+
+# Files created by demos
+example.txt
