@@ -2,6 +2,8 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <stdlib.h>
+#include <string.h>   // strlen
+#include <sys/stat.h> // S_IRUSR, S_IWUSR
 
 int main() {
     const char *file_path = "example.txt";
