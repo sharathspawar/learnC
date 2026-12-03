@@ -55,9 +55,9 @@ int main(int argc, char *argv[]) {
     // Show the next non-option argument's index (optind)
     printf("Next non-option argument starts at index: %d\n", optind);
 
-    // Demonstrate resetting the getopt state with optreset
-    optreset = 1;
-    optind = 1;  // Start parsing options again
+    // Reset getopt state to parse again. glibc (Linux): optind = 0 does a full reset.
+    // BSD/macOS use 'optreset = 1; optind = 1;' instead - optreset does not exist in glibc.
+    optind = 0;
     printf("\nRe-parsing the same arguments:\n");
 
     // Reparse the arguments after resetting
@@ -115,8 +115,8 @@ int main(int argc, char *argv[]) {
 //     opterr:
 //         If set to 1 (default), getopt() automatically prints error messages for unknown options. This can be disabled by setting opterr = 0.
 
-//     optreset:
-//         Allows resetting the parsing state, which is useful for re-parsing arguments.
+//     optreset (BSD/macOS only, not in glibc):
+//         Resets the parsing state on BSD. On Linux/glibc, set optind = 0 instead.
 
 // Compilation and Execution:
 
