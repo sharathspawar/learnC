@@ -2,6 +2,7 @@
 #include <pthread.h>
 
 void* printMessage(void* arg) {
+    (void)arg; // unused: pthread_create requires this signature
     printf("Thread is running\n");
     return NULL;
 }
