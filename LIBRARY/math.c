@@ -154,8 +154,11 @@ int main() {
     printf("remainder(%.2f, %.2f): %.2f\n", y, x, remainder(y, x));
 
     // remquo(): Remainder and quotient
+    // Call remquo() first: C does not specify the order function arguments are evaluated,
+    // so reading quo in the same printf() could read it before remquo() writes it.
     int quo;
-    printf("remquo(%.2f, %.2f): %.2f, Quotient=%d\n", y, x, remquo(y, x, &quo), quo);
+    double rq = remquo(y, x, &quo);
+    printf("remquo(%.2f, %.2f): %.2f, Quotient=%d\n", y, x, rq, quo);
 
     // rint(): Rounded to integer
     printf("rint(%.2f): %.2f\n", y, rint(y));
