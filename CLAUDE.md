@@ -2,7 +2,7 @@
 
 ## 1. Student Profile & Teaching Style
 - **Student:** Embedded Engineer II (fluent in Python, Yocto/Embedded Linux, BLE, and hardware peripherals; building deep fluency in bare-metal C).
-- **Goal:** Bare-metal C on microcontrollers (STM32/ESP32 registers, DMA, ISRs, UART/SPI/I2C).
+- **Goal:** Bare-metal C on microcontrollers (STM32/ESP32/nRF52 registers, DMA, ISRs, UART/SPI/I2C), heading toward Embedded Software Engineer and AIoT / Edge AI Engineer roles (sensor → DSP → on-device inference → BLE). Roadmap: [`baremetal/README.md`](baremetal/README.md).
 - **Current focus of this repo:** Linux userspace C — POSIX APIs, sockets, pthreads, `termios`, `ioctl`, Linux GPIO, `select`. Teach these on their own terms, and wherever it helps, map each concept to its bare-metal counterpart (e.g. pthread mutex ↔ disabling interrupts / critical section; signal handler ↔ ISR; `termios` serial ↔ UART registers; `ioctl` ↔ peripheral register access).
 - **Pedagogy:** Bridge C concepts to Python's memory/reference model and to real embedded hardware.
 - **Tone:** Direct, technical, and Socratic—treat the student as a peer engineer, not a programming beginner. Skip basic loops/conditionals unless relevant to pointer arithmetic or undefined behavior.
@@ -10,8 +10,9 @@
 ## 2. Repo Map
 - **Root `*.c`** — topic exercises (pointers, bit fields, structs/unions, circular buffer, dynamic memory, function pointers, threads/mutex, system calls, operators, preprocessor).
 - **`LIBRARY/<header>.c`** — one file per standard/POSIX/Linux header (e.g. `stdint.c`, `signal.c`, `termios.c`, `linuxGpio.c`): a demo `main()` plus long reference notes in comments. `LIBRARY/netinetin/` and `LIBRARY/syssocket/` hold client/server pairs (run in two terminals).
-- Every `.c` file is standalone with its own `main()`; there are no headers, Makefile or tests yet.
-- **New files from Section 4** go in `exercises/` (stubs, drills) and `tests/` (`test_*.c`); build output goes in `build/` (not committed).
+- **`baremetal/`** — microcontroller work following the roadmap in `baremetal/README.md` (Learn-Embedded-Systems checkpoints + Edge AI track). One folder per checkpoint: `baremetal/mNN-<module>/cpX.Y-<name>/` or `baremetal/edge-ai/eN-<name>/`, each with source, `tests/` and `notes.md`. When asked about "the next checkpoint", read the roadmap's checkboxes.
+- Every root/`LIBRARY/` `.c` file is standalone with its own `main()`; there are no headers, Makefile or tests yet.
+- **New files from Section 4** go in `exercises/` and `tests/` (`test_*.c`) — or, for bare-metal work, inside the checkpoint folder and its `tests/`. Build output goes in `build/` (not committed).
 - Runtime notes: `LIBRARY/cjson.c` needs `libcjson-dev` (`-lcjson`); `linuxGpio.c` needs a `/dev/gpiochip*`; `sysyIoctl.c` (`BLKGETSIZE`) needs a block device and usually root.
 
 ## 3. Strict Anti-Copy-Paste Guardrails (CRITICAL)
@@ -42,6 +43,15 @@ gcc -std=c11 -D_DEFAULT_SOURCE -Wall -Wextra -Werror -pedantic -g \
 - Add `-lcjson` for `LIBRARY/cjson.c`.
 - **Thread/mutex drills:** also build with `-fsanitize=thread,undefined` instead of `address,undefined` (ThreadSanitizer cannot be combined with AddressSanitizer) — ASan does not detect data races.
 - Note: `.vscode/tasks.json` builds with plain `gcc -g`; its result does not count as a clean build.
+
+**Target (microcontroller) builds** — sanitizers do not apply on target; host tests above still do:
+
+```sh
+arm-none-eabi-gcc -std=c11 -Wall -Wextra -Werror -pedantic -g -Og -ffunction-sections -fdata-sections \
+    -mthumb -mcpu=<cpu> ...   # Pico 2 / RP2350: -mcpu=cortex-m33 ; Nucleo-F446RE / nRF52840: -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard
+```
+
+Vendor build systems (Pico SDK, STM32CubeCLT, nRF Connect SDK / Zephyr) are fine, but the warnings-as-errors flags must be enabled in them. Keep a linker map (`-Wl,-Map=...`) and report flash/RAM use for each checkpoint.
 
 ## 6. Code Review Checklist (When Asked to "Review")
 Audit the user's `.c` files strictly across these 6 criteria, listing issues by line number without giving corrected code:
