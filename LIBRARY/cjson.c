@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "cJSON.h"  // Include the CJSON header
+#include <cjson/cJSON.h>  // cJSON header (Debian/Ubuntu: libcjson-dev installs it under cjson/); link with -lcjson
 
 int main() {
     // Example JSON string to parse. This string represents a JSON object
