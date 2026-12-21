@@ -31,6 +31,11 @@ writing the driver.
 **Rule for every step:** I write the code from a blank file. The agent gives hints, reviews and explains;
 it never writes the solution (see [`CLAUDE.md`](CLAUDE.md)). An exit test passed with agent-written code does not count.
 
+## Projects
+
+[`PROJECTS.md`](PROJECTS.md): 10 project ideas per layer (pick 2–3, start with ⭐), plus one 🔗 thread project
+(button → LED → sensor) built again at every layer. Project code goes in `projects/LN-<name>/`.
+
 ## Side track
 
 [`baremetal/`](baremetal/README.md): microcontrollers bottom-up (registers, ISRs, startup code, RTOS, Edge AI).
