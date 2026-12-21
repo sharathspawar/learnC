@@ -12,3 +12,6 @@ LIBRARY/stdio
 
 # Files created by demos
 example.txt
+
+# Python caches (web/)
+__pycache__/

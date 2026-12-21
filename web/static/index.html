@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>learnC · see every line become machine code</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>learnC <span>· type C, watch it become machine code</span></h1>
+    <div id="status" role="status" aria-live="polite">starting…</div>
+  </header>
+
+  <ol id="pipeline" aria-label="Build pipeline">
+    <li data-stage="preprocess"><b>1 Preprocess</b><small>gcc -E · #include pasted in</small></li>
+    <li data-stage="compile"><b>2 Compile</b><small>C → assembly</small></li>
+    <li data-stage="assemble"><b>3 Assemble</b><small>assembly → bytes</small></li>
+    <li data-stage="link"><b>4 Link</b><small>+ C library → program</small></li>
+    <li data-stage="run"><b>5 Run</b><small>output</small></li>
+  </ol>
+
+  <main>
+    <section id="editor-pane" aria-label="C editor">
+      <div class="pane-title">your C code <small>(rebuilds 300 ms after you stop typing)</small></div>
+      <div class="editor">
+        <pre id="gutter" aria-hidden="true"></pre>
+        <textarea id="code" spellcheck="false" autocapitalize="off" aria-label="C source code">#include &lt;stdio.h&gt;
+
+#define TIMES 3
+
+int counter;          /* .bss: global, starts at 0 */
+int start = 10;       /* .data: global with a value */
+
+int main(void)
+{
+    for (int i = 0; i &lt; TIMES; i++) {
+        counter = counter + start;
+    }
+    printf("counter = %d\n", counter);
+    return 0;
+}
+</textarea>
+      </div>
+    </section>
+
+    <section id="panels" aria-label="What the compiler did">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-panel="preprocess" aria-selected="true">Preprocess</button>
+        <button role="tab" data-panel="compile">Assembly</button>
+        <button role="tab" data-panel="assemble">Bytes</button>
+        <button role="tab" data-panel="link">Sections</button>
+        <button role="tab" data-panel="run">Output</button>
+      </div>
+
+      <div class="panel" id="panel-preprocess" role="tabpanel">
+        <p class="explain">The preprocessor runs before the compiler. <code>#include</code> pastes the whole header file in,
+          <code>#define</code> replaces text, <code>#ifdef</code> keeps or drops lines. The compiler never sees the <code>#</code> lines.</p>
+        <p class="stat" id="pp-stat"></p>
+        <details id="pp-headers" hidden><summary id="pp-headers-sum">lines pasted in from header files</summary><pre id="pp-head" class="code"></pre></details>
+        <p class="stat">Your code, as the compiler sees it:</p>
+        <pre id="pp-text" class="code"></pre>
+      </div>
+
+      <div class="panel" id="panel-compile" role="tabpanel" hidden>
+        <p class="explain">Each colour is one C line. Hover a row to see which C line made it. Lines with no colour have
+          no C line (set-up code the compiler adds).</p>
+        <table id="asm" class="code"></table>
+      </div>
+
+      <div class="panel" id="panel-assemble" role="tabpanel" hidden>
+        <p class="explain">The assembler turns each instruction into bytes. These bytes are what the CPU actually reads.</p>
+        <table id="bytes" class="code"><thead><tr><th>address</th><th>bytes</th><th>instruction</th></tr></thead><tbody></tbody></table>
+      </div>
+
+      <div class="panel" id="panel-link" role="tabpanel" hidden>
+        <p class="explain"><b>.text</b> = machine code · <b>.data</b> = globals with a starting value ·
+          <b>.bss</b> = globals that start at zero (take no space in the file). On a microcontroller .text and .data
+          live in flash; .data and .bss are copied/zeroed into RAM at start-up.</p>
+        <div id="sections"></div>
+      </div>
+
+      <div class="panel" id="panel-run" role="tabpanel" hidden>
+        <p class="explain">The linked program, run with a time limit.</p>
+        <pre id="run-out" class="code"></pre>
+      </div>
+
+      <pre id="stderr" class="code stderr" hidden></pre>
+    </section>
+  </main>
+
+  <footer>Local only: compiles on this computer with your gcc. Nothing leaves this machine.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
