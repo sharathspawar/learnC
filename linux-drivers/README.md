@@ -1,8 +1,8 @@
-# Linux drivers track: 2 weekends in a VM, decide, then Raspberry Pi
+# Steps 3–4 · Linux drivers (L4) and device tree (L3): 2 weekends in a VM, decide, then Raspberry Pi
 
-**Starts after Phase 0** ([`../basics/README.md`](../basics/README.md), lessons 0.1–0.13). A kernel module needs pointers,
-structs, function pointers and locking, so doing this first would test C, not driver work.
-Runs alongside the microcontroller roadmap in [`../baremetal/README.md`](../baremetal/README.md).
+**Starts after step 2** ([`../linux-app/README.md`](../linux-app/README.md)), which comes after Phase 0. Full path: [`../README.md`](../README.md).
+A kernel module needs pointers, structs, function pointers and locking (Phase 0), and I need to know what
+`open`/`read`/`ioctl`/`poll` expect from the user side (step 2). Starting earlier would test those, not driver work.
 
 Goal: find out, cheaply, whether Linux driver / BSP work suits me before changing direction.
 Background reading: [`Linux-App-to-Driver-UEFI-BSP-Guide.pdf`](Linux-App-to-Driver-UEFI-BSP-Guide.pdf)
@@ -60,6 +60,16 @@ Buy then, not now. Same Linux, same driver code, now with real pins:
 - the weekend 2 driver binds via a `compatible` string from that overlay instead of the fake chip
 - real-hardware problems: wrong pin, bouncing button, pull-up missing; measure, don't guess
 - optional later: cross-compile the kernel on the laptop (Buildroot/Yocto)
+
+## Later · Step 5: boot layer (L2), not planned yet
+
+Plan it only when step 4 is done. Direction for now:
+- **U-Boot on the Raspberry Pi first.** ARM embedded jobs ask for U-Boot, TF-A and device tree; closest to Yocto work.
+- **Then a UEFI taster, free:** EDK II "hello" UEFI application in QEMU + OVMF, no hardware (PDF part 2).
+- UEFI as a career is a small, specialised market (x86 server makers, silicon vendors, cloud infrastructure).
+  Decide after the taster, not before.
+- Bare-metal prep that helps here: [`../baremetal/README.md`](../baremetal/README.md) 7.3 "startup by hand"
+  (vector table, reset handler, linker script) is the microcontroller version of UEFI's first phase.
 
 ## Decision after 2 weekends (answer honestly, in writing)
 
