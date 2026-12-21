@@ -2,7 +2,8 @@
 
 Start here. No hardware needed: everything runs on the laptop.
 Each lesson teaches one idea from first principles, compares it with Python, and says why it matters on a microcontroller.
-After lesson 0.13, continue with the hardware roadmap in [`../baremetal/README.md`](../baremetal/README.md).
+After lesson 0.13, continue with the hardware roadmap in [`../baremetal/README.md`](../baremetal/README.md)
+and/or the Linux drivers track in [`../linux-drivers/README.md`](../linux-drivers/README.md).
 
 ## How a lesson works
 
