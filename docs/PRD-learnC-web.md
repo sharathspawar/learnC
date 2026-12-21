@@ -1,4 +1,4 @@
-# PRD: learnC in the browser — C to silicon, see every line happen
+# PRD: learnC in the browser — C or Rust to silicon, see every line happen
 
 Status: **Draft for decision** (no code until approved) · Owner: Sharath · Written 21 Dec 2026
 Decisions needed are marked **DECIDE**. Facts not yet checked are marked **VERIFY**.
@@ -70,6 +70,33 @@ Every step ends in something complete ("you can now …"), so stopping is a succ
 6. **Layer animations (steps 3–5, guide only)** — driver `read` path user → kernel → hardware, IRQ top/bottom half,
    device tree → `probe()`, boot sequence. Hands-on work for these happens in a VM / Raspberry Pi, not in the browser.
 7. **Excalidraw diagrams everywhere** — source `.excalidraw` kept in the repo so anyone can edit; exported SVG shown.
+
+## 4a. Two modes: C mode and Rust mode
+
+The learner picks a language at the start and can switch any time. Same path, same diagrams, same animations;
+the lessons and checks differ.
+
+| Step | C mode | Rust mode | Note |
+|---|---|---|---|
+| 1 · Language | pointers, memory, structs, bits | ownership, borrowing, `Option`/`Result`, `unsafe` | Rust lesson shows the bug the borrow checker stops, next to the C version that compiles and crashes |
+| 2 · Linux app | POSIX: termios, GPIO uAPI, pthreads, sockets, poll | `std`, `nix`/`libc` crates, threads + `Mutex`/`Arc`, async (tokio) | Rust's `Send`/`Sync` make the race from the C lesson a compile error |
+| 3 · Kernel driver | C module (`obj-m`) | Rust for Linux (`CONFIG_RUST`, `no_std`, kernel crate) | VERIFY: kernel version and out-of-tree Rust module support in the VM distro |
+| 4 · Device tree | same `.dts` overlays | same `.dts` overlays; driver side in Rust | language-independent |
+| 5 · Boot | U-Boot (C), EDK II (C) | `uefi` crate for UEFI apps | VERIFY current crate state |
+| Side · microcontrollers | registers in C | `embedded-hal`, PAC/HAL crates, `probe-rs` | |
+
+**Live views in Rust mode:** the build pipeline differs (`use`/crates and `cargo` instead of `#include`/preprocessor;
+monomorphisation; LLVM IR optional) — the view shows Rust's own stages, not C's relabelled. C → machine view works
+the same (Compiler Explorer supports Rust — VERIFY).
+
+**Compile in the browser (option C) for Rust is harder:** compiling `rustc` itself to WebAssembly is large; the Rust
+Playground uses a hosted service. VERIFY options; Rust mode may need option B (local `cargo`) from the start.
+
+**Side-by-side lessons** (a feature, not just two copies): the same program in C and Rust, with both assembly outputs,
+so learners see what safety costs (often nothing) and what C lets through.
+
+**Cost:** roughly doubles lesson content and checks. **Recommended: build C mode first (phases 1–3), add Rust mode
+from phase 4**, starting with side-by-side lessons for step 1. (DECIDE)
 
 ## 5. Options: where the code compiles and runs (pick one) — **DECIDE**
 
@@ -152,6 +179,8 @@ My own Phase 0 progress comes first: phase 2 starts only after I finish lessons 
 - **Owner's own metric:** I finish Phase 0 (lessons 0.1–0.13) writing every line myself.
 
 ## 13. Open decisions (DECIDE)
+
+0. Rust mode timing: from phase 4 after C mode (recommended), or both from the start.
 
 1. Compile option: C + B (recommended), or another.
 2. Live view: Compiler Explorer API vs in-browser compiler; first target CPU (ARM Cortex-M recommended: embedded focus).
