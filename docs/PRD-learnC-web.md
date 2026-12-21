@@ -98,6 +98,15 @@ so learners see what safety costs (often nothing) and what C lets through.
 **Cost:** roughly doubles lesson content and checks. **Recommended: build C mode first (phases 1–3), add Rust mode
 from phase 4**, starting with side-by-side lessons for step 1. (DECIDE)
 
+## 4b. Later: Python mode
+
+Planned after C and Rust modes. Fits steps 1–2 and the microcontroller side track:
+- runs fully in the browser (CPython compiled to WebAssembly, e.g. Pyodide — VERIFY), so it is the easiest mode to host;
+- the "machine" view shows **Python bytecode** (`dis`) and the object/reference model instead of registers;
+- microcontrollers via **MicroPython** (GPIO, UART, I2C from Python);
+- **stops at step 2 by design:** steps 3–5 (kernel, device tree, boot) show "Python stops here; below this layer the
+  code is C or Rust", with the side-by-side view explaining why. That boundary is itself a lesson.
+
 ## 5. Options: where the code compiles and runs (pick one) — **DECIDE**
 
 | | Option | Good | Bad |
@@ -180,7 +189,7 @@ My own Phase 0 progress comes first: phase 2 starts only after I finish lessons 
 
 ## 13. Open decisions (DECIDE)
 
-0. Rust mode timing: from phase 4 after C mode (recommended), or both from the start.
+0. Rust mode timing: from phase 4 after C mode (recommended), or both from the start. Python mode later still (§4b).
 
 1. Compile option: C + B (recommended), or another.
 2. Live view: Compiler Explorer API vs in-browser compiler; first target CPU (ARM Cortex-M recommended: embedded focus).
@@ -188,6 +197,23 @@ My own Phase 0 progress comes first: phase 2 starts only after I finish lessons 
 4. Licence for lessons and diagrams (e.g. CC BY-SA for content, MIT for code).
 5. Name and domain (or stay `sharathspawar.github.io/learnC`).
 6. Analytics tool, or none in v1.
+
+## 13a. Hosting cost (estimates, VERIFY before deciding)
+
+The design keeps running costs near zero: the site is static files, and learners' code compiles **on their own
+device** (in the browser, option C, or the local helper, option B). We run no servers that execute code.
+
+| Item | Option | Cost |
+|---|---|---|
+| Site hosting | GitHub Pages (public repo) or Cloudflare Pages | free (GitHub Pages soft limits ~1 GB site, ~100 GB/month bandwidth — VERIFY) |
+| In-browser compilers (C/Rust/Python → WebAssembly) | downloaded by the learner's browser from our static site or a CDN | free; only bandwidth (large files: VERIFY size per compiler) |
+| Live C → assembly view | Compiler Explorer public API | free, rate-limited; heavy use may need self-hosting later (then a server cost) — VERIFY terms |
+| Analytics | Cloudflare Web Analytics / GoatCounter free tier, or none | free |
+| Custom domain (optional) | `.dev` / `.com` / `.in` from a registrar | roughly ₹800–1,500 a year — VERIFY |
+| Hosted compile service (option D) | rejected | would be a VPS from roughly ₹500–2,000+ a month plus security work |
+
+**Expected total: ₹0 a year on `sharathspawar.github.io/learnC`, or about ₹1,000 a year with a custom domain.**
+Costs only appear if we self-host Compiler Explorer or add option D.
 
 ## 14. Deployment and rollback
 
