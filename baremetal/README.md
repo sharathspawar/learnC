@@ -1,4 +1,8 @@
-# Bare-Metal C Roadmap
+# Bare-Metal C Roadmap (side track)
+
+> **Side track.** The main path is top-down: C → Linux application C → kernel driver → device tree → boot layer
+> ([`../README.md`](../README.md)). Use this roadmap when a step needs it: interrupts and `volatile` before
+> the driver step, 7.3 "startup by hand" before the boot layer, or the Edge AI track.
 
 Goal: go from Linux userspace C (the rest of this repo) to register-level firmware on real microcontrollers.
 
