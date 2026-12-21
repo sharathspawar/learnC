@@ -197,6 +197,7 @@ My own Phase 0 progress comes first: phase 2 starts only after I finish lessons 
 4. Licence for lessons and diagrams (e.g. CC BY-SA for content, MIT for code).
 5. Name and domain (or stay `sharathspawar.github.io/learnC`).
 6. Analytics tool, or none in v1.
+7. Funding approach (§13b), after phase 2 shows real learner numbers.
 
 ## 13a. Hosting cost (estimates, VERIFY before deciding)
 
@@ -214,6 +215,25 @@ device** (in the browser, option C, or the local helper, option B). We run no se
 
 **Expected total: ₹0 a year on `sharathspawar.github.io/learnC`, or about ₹1,000 a year with a custom domain.**
 Costs only appear if we self-host Compiler Explorer or add option D.
+
+## 13b. Funding (how the cost is covered) — DECIDE later, after phase 2
+
+Cost is about ₹0–1,000 a year (§13a), so funding is not a blocker. Options, cheapest first:
+
+1. **Donations:** GitHub Sponsors, Buy Me a Coffee, or a UPI link on the site. Covers the domain alone.
+2. **Paid extras, core always free:** live workshops / cohorts, completion certificates, a PDF/book version of the
+   path, mentoring for job seekers.
+3. **Sponsorship:** a dev-board maker or electronics brand sponsors the hardware steps (only once there are real
+   learner numbers, §12).
+4. **Career value:** a public, working learning platform is a portfolio piece for embedded and AI roles; this is the
+   main return, not money.
+
+**Rules before earning anything:**
+- Check my employment agreement for side projects, outside income and ownership of what I build; build it on my own
+  time and my own laptop.
+- No commercial link to my employer (for example affiliate links to boards it sells) without the employer's written OK
+  (conflict of interest).
+- The core path and lessons stay free and open (licence, §13 item 4).
 
 ## 14. Deployment and rollback
 
